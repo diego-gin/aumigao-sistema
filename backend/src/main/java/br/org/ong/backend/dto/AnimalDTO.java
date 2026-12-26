@@ -1,98 +1,90 @@
 package br.org.ong.backend.dto;
 
+import br.org.ong.backend.model.Sex;
+
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 public class AnimalDTO {
-	
-	@NotBlank(message = "Nome obrigatório")
-	private String name;
-	
-	@NotBlank (message ="Epécie obrigatório")
-	private String species;
-	
-	private String breed;
-	
-	@NotNull(message ="Idade obrigatório")
-	@PositiveOrZero( message ="Idade não pode ser negativa")
-	private Integer age;
 
-	@NotBlank(message = "Sexo obrigatório")
-	private String sex;
-	
-	private String description;
-	
-	public String getDescription() {
-		return description;
-	}
+    @NotBlank(message = "O nome é obrigatório")
+    private String name;
 
+    @NotBlank(message = "A espécie é obrigatória")
+    private String species;
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    private String breed;
 
+    @NotNull(message = "A idade é obrigatória")
+    @PositiveOrZero(message = "A idade não pode ser negativa")
+    @Max(value = 20, message = "A idade não pode ultrapassar 30 anos")
+    private Integer age;
 
-	@NotBlank(message = "O status é obrigatório")
-	private String status;
+    @NotNull(message = "O sexo é obrigatório")
+    private Sex sex;
 
+    @Size(max = 500, message = "A descrição deve ter até 500 caracteres")
+    private String description;
 
-	public String getName() {
-		return name;
-	}
+    @NotBlank(message = "O status é obrigatório")
+    private String status;
 
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
+    public String getSpecies() {
+        return species;
+    }
 
-	public String getSpecies() {
-		return species;
-	}
+    public void setSpecies(String species) {
+        this.species = species;
+    }
 
+    public String getBreed() {
+        return breed;
+    }
 
-	public void setSpecies(String species) {
-		this.species = species;
-	}
+    public void setBreed(String breed) {
+        this.breed = breed;
+    }
 
+    public Integer getAge() {
+        return age;
+    }
 
-	public String getBreed() {
-		return breed;
-	}
+    public void setAge(Integer age) {
+        this.age = age;
+    }
 
+    public Sex getSex() {
+        return sex;
+    }
 
-	public void setBreed(String breed) {
-		this.breed = breed;
-	}
+    public void setSex(Sex sex) {
+        this.sex = sex;
+    }
 
+    public String getDescription() {
+        return description;
+    }
 
-	public Integer getAge() {
-		return age;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
+    public String getStatus() {
+        return status;
+    }
 
-	public void setAge(Integer age) {
-		this.age = age;
-	}
-
-
-	public String getSex() {
-		return sex;
-	}
-
-
-	public void setSex(String sex) {
-		this.sex = sex;
-	}
-
-
-	public String getStatus() {
-		return status;
-	}
-
-
-	public void setStatus(String status) {
-		this.status = status;
-	}
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

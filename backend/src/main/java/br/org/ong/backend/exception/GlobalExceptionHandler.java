@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 	
+	//Trata os erros de validação dos campos
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<Map<String, String>> tratarValidacao(
 			MethodArgumentNotValidException ex){
@@ -23,5 +25,19 @@ public class GlobalExceptionHandler {
 	});
 
 	return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
+	}
+	
+	//Trata erros de conversão dos dados recebidos
+	@ExceptionHandler(HttpMessageNotReadableException.class)
+	public ResponseEntity<Map<String, String>> tratarDadosInvalidos(
+			HttpMessageNotReadableException ex){
+		
+		Map<String, String> erros = new HashMap<>();
+		
+		erros.put("message","JSON inválido ou valores incompatíveis com os campos");
+		
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
+		
+	}
  }
-}
+

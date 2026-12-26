@@ -54,7 +54,7 @@ Exemplo de JSON para cadastro e atualização:
     "species": "Cachorro",
     "breed": "Sem raça definida",
     "age": 3,
-    "sex": "Macho",
+    "sex": "M",
     "description": "Animal dócil",
     "status": "Disponível"
 }
@@ -62,17 +62,22 @@ Exemplo de JSON para cadastro e atualização:
 
 ### 4.2. Validações atuais
 
-|   Campo     |  Tipo   | Obrigatório |
-|-------------|---------|-------------|
-| name        | String  |    Sim      |
-| species     | String  |    Sim      |
-| breed       | String  |    Não      |
-| age         | Integer |    Sim      |
-| sex         | String  |    Sim      |
-| description | String  |    Não      |
-| status      | String  |    Sim      |
+|    Campo    |  Tipo   | Obrigatório |        Regra             |
+|-------------|---------|-------------|--------------------------|
+| name        | String  |    Sim      | Não pode estar vazio     |
+| species     | String  |    Sim      | Não pode estar vazio     |
+| breed       | String  |    Não      | Opcional                 |
+| age         | Integer |    Sim      | De 0 a 20 anos           |
+| sex         | Enum    |    Sim      | M ou F                   |
+| description | String  |    Não      | Máximo de 500 caracteres |
+| status      | String  |    Sim      | Não pode estar vazio     |
 
-A idade não pode ser negativa.
+- A idade é informada em anos.
+- A idade zero representa animais com menos de um ano.
+- M representa Macho.
+- F representa Fêmea.
+- A descrição é opcional.
+- O frontend deverá enviar o sexo como texto "M" ou "F".
 
 ### 4.3. Dados de saída propostos
 
@@ -118,6 +123,15 @@ Exemplo de resposta HTTP 400
 }
 ```
 
+Exemplo de resposta HTTP 400 para JSON inválido
+ou valores incompatíveis com os tipos esperados:
+
+```json
+{
+    "message": "JSON inválido ou valores incompatíveis com os campos"
+}
+```
+
 ## 7. Segurança
 
 - Autenticação administrativa.
@@ -146,9 +160,6 @@ Exemplo de resposta HTTP 400
 ## 9. Definições pendentes
 
 - Confirmar os campos obrigatórios.
-- Definir a unidade de idade dos animais.
-- Definir os valores permitidos para species, sex e status.
-- Definir os limites de tamanho dos campos.
 - Alinhar os tipos Java com os tipos PostgreSQL.
 - Confirmar o formato das datas e o fuso horário.
 - Definir os contratos JSON de autenticação.
