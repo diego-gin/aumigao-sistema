@@ -62,22 +62,24 @@ Exemplo de JSON para cadastro e atualização:
 
 ### 4.2. Validações atuais
 
-|    Campo    |  Tipo   | Obrigatório |        Regra             |
+|    Campo    |  Tipo   | Obrigatório |         Regra            |
 |-------------|---------|-------------|--------------------------|
-| name        | String  |    Sim      | Não pode estar vazio     |
-| species     | String  |    Sim      | Não pode estar vazio     |
-| breed       | String  |    Não      | Opcional                 |
+| name        | String  |    Sim      | Máximo de 20 caracteres  |
+| species     | String  |    Sim      | Máximo de 50 caracteres  |
+| breed       | String  |    Não      | Máximo de 40 caracteres  |
 | age         | Integer |    Sim      | De 0 a 20 anos           |
 | sex         | Enum    |    Sim      | M ou F                   |
 | description | String  |    Não      | Máximo de 500 caracteres |
-| status      | String  |    Sim      | Não pode estar vazio     |
+| status      | String  |    Sim      | Máximo de 30 caracteres  |
 
 - A idade é informada em anos.
 - A idade zero representa animais com menos de um ano.
 - M representa Macho.
 - F representa Fêmea.
-- A descrição é opcional.
-- O frontend deverá enviar o sexo como texto "M" ou "F".
+- Espécie e status são campos de texto livre.
+- Nome, espécie e status não podem estar vazios
+  ou conter apenas espaços.
+- Raça e descrição são opcionais.
 
 ### 4.3. Dados de saída propostos
 

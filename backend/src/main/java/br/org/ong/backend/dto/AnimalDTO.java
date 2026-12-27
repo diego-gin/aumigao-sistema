@@ -11,16 +11,19 @@ import jakarta.validation.constraints.Size;
 public class AnimalDTO {
 
     @NotBlank(message = "O nome é obrigatório")
+    @Size(max = 20, message ="O nome deve ter até 20 caracteres")
     private String name;
 
     @NotBlank(message = "A espécie é obrigatória")
+    @Size (max = 50, message = "A espécie de ter até 50 caracteres" )
     private String species;
 
+    @Size(max = 40, message ="A raça deve ter até 40 caracteres")
     private String breed;
 
     @NotNull(message = "A idade é obrigatória")
     @PositiveOrZero(message = "A idade não pode ser negativa")
-    @Max(value = 20, message = "A idade não pode ultrapassar 30 anos")
+    @Max(value = 20, message = "A idade não pode ultrapassar 20 anos")
     private Integer age;
 
     @NotNull(message = "O sexo é obrigatório")
@@ -30,6 +33,7 @@ public class AnimalDTO {
     private String description;
 
     @NotBlank(message = "O status é obrigatório")
+    @Size(max = 30, message = "O status deve ter até 30 caracteres")
     private String status;
 
     public String getName() {

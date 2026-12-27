@@ -138,4 +138,48 @@ class AnimalDTOTest {
 
         assertTrue(validator.validate(animal).isEmpty());
     }
+    
+    @Test
+    void deveValidarLimiteDoNome() {
+        AnimalDTO animal = criarAnimal();
+
+        animal.setName("A".repeat(20));
+        assertTrue(validator.validate(animal).isEmpty());
+
+        animal.setName("A".repeat(21));
+        assertTrue(possuiErro(animal, "name"));
+    }
+
+    @Test
+    void deveValidarLimiteDaEspecie() {
+        AnimalDTO animal = criarAnimal();
+
+        animal.setSpecies("A".repeat(50));
+        assertTrue(validator.validate(animal).isEmpty());
+
+        animal.setSpecies("A".repeat(51));
+        assertTrue(possuiErro(animal, "species"));
+    }
+
+    @Test
+    void deveValidarLimiteDaRaca() {
+        AnimalDTO animal = criarAnimal();
+
+        animal.setBreed("A".repeat(40));
+        assertTrue(validator.validate(animal).isEmpty());
+
+        animal.setBreed("A".repeat(41));
+        assertTrue(possuiErro(animal, "breed"));
+    }
+
+    @Test
+    void deveValidarLimiteDoStatus() {
+        AnimalDTO animal = criarAnimal();
+
+        animal.setStatus("A".repeat(30));
+        assertTrue(validator.validate(animal).isEmpty());
+
+        animal.setStatus("A".repeat(31));
+        assertTrue(possuiErro(animal, "status"));
+    }
 }
