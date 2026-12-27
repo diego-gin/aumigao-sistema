@@ -17,9 +17,7 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<Map<String, String>> tratarValidacao(
 			MethodArgumentNotValidException ex){
-		
 		Map<String,String> erros = new HashMap<>();
-		
 		ex.getBindingResult().getFieldErrors(). forEach(erro ->{
 			erros.put(erro.getField(), erro.getDefaultMessage());
 	});
@@ -33,11 +31,21 @@ public class GlobalExceptionHandler {
 			HttpMessageNotReadableException ex){
 		
 		Map<String, String> erros = new HashMap<>();
-		
 		erros.put("message","JSON inválido ou valores incompatíveis com os campos");
 		
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
-		
 	}
+	
+	//Trata tentativas de acesso a animais inexistentes
+	@ExceptionHandler(AnimalNotFoundException.class)
+	public ResponseEntity<Map< String, String>> tratarAnimalNaoEncontrado(
+			AnimalNotFoundException ex){
+		
+		Map< String, String> erros = new HashMap<>();
+		erros.put("message",ex.getMessage());
+		
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erros);
+	}
+	
  }
 

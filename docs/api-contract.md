@@ -125,12 +125,19 @@ Exemplo de resposta HTTP 400
 }
 ```
 
-Exemplo de resposta HTTP 400 para JSON inválido
-ou valores incompatíveis com os tipos esperados:
+Exemplo de resposta HTTP 400 para JSON inválido ou valores incompatíveis com os tipos esperados:
 
 ```json
 {
     "message": "JSON inválido ou valores incompatíveis com os campos"
+}
+```
+
+Resposta HTTP 404 prevista para consultas, atualizações ou exclusões de animais inexistentes:
+
+```json
+{
+    "message": "Animal não encontrado com o ID: 999"
 }
 ```
 
