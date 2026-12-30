@@ -1,4 +1,3 @@
-
 package br.org.ong.backend.model;
 
 import java.time.OffsetDateTime;
@@ -21,10 +20,12 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
+// Representa a entidade Animal e seu mapeamento com a tabela animals.
 @Entity
 @Table(name = "animals", schema = "public")
 public class Animal {
 
+    // Chave primária gerada automaticamente pelo banco de dados.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -53,9 +54,11 @@ public class Animal {
     @Column(columnDefinition = "text", nullable = false)
     private String description;
 
+    // Armazena múltiplas URLs em uma coluna do tipo TEXT[] do PostgreSQL.
     @Column(name = "image_urls", columnDefinition = "text[]", nullable = false)
     private List<String> imageUrls;
 
+    // Null indica que a informação sobre castração ou vacinação é desconhecida.
     @Column
     private Boolean neutered;
 
@@ -69,11 +72,13 @@ public class Animal {
     @Column(nullable = false)
     private AnimalStatus status;
 
+    // Data de criação gerada automaticamente pelo banco durante a inserção.
     @Generated(event = EventType.INSERT)
     @Column(name = "created_at", nullable = false,
             insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
+    // Data gerada na inserção e atualizada automaticamente pelo banco.
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
     @Column(name = "updated_at", nullable = false,
             insertable = false, updatable = false)
@@ -83,8 +88,6 @@ public class Animal {
 
     public Animal() {
     }
-
-    // Getters e Setters
 
     public Long getId() {
         return id;

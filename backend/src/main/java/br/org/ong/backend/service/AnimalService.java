@@ -1,4 +1,3 @@
-
 package br.org.ong.backend.service;
 
 import java.util.List;
@@ -16,6 +15,7 @@ import br.org.ong.backend.model.Animal;
 import br.org.ong.backend.model.enums.AnimalStatus;
 import br.org.ong.backend.repository.AnimalRepository;
 
+// Centraliza as operações do CRUD e as regras de negócio dos animais.
 @Service
 @Transactional(readOnly = true)
 public class AnimalService {
@@ -38,27 +38,25 @@ public class AnimalService {
 
         Animal animal = animalMapper.toEntity(dto);
 
+        // Sincroniza a gravação com o banco para recuperar os valores gerados.
         Animal savedAnimal = animalRepository.saveAndFlush(animal);
 
         return animalMapper.toResponse(savedAnimal);
     }
 
-    // Listar animais
+    // Listar animais ordenados pelo ID.
 
     public List<AnimalResponseDTO> findAll() {
 
         return animalRepository.findAll(Sort.by("id"))
-                .stream()
-                .map(animalMapper::toResponse)
-                .toList();
+                .stream().map(animalMapper::toResponse).toList();
     }
 
-    // Buscar animal por ID
+    // Buscar animal por ID e lançar uma exceção caso não exista.
 
     public AnimalResponseDTO findById(Long id) {
 
-        Animal animal = animalRepository.findById(id)
-                .orElseThrow(() -> new AnimalNotFoundException(id));
+        Animal animal = animalRepository.findById(id).orElseThrow(() -> new AnimalNotFoundException(id));
 
         return animalMapper.toResponse(animal);
     }
@@ -68,11 +66,10 @@ public class AnimalService {
     @Transactional
     public AnimalResponseDTO update(Long id, AnimalDTO dto) {
 
-        Animal animal = animalRepository.findByIdForUpdate(id)
-                .orElseThrow(() -> new AnimalNotFoundException(id));
+        // Bloqueia o registro durante a transação para evitar alterações concorrentes.
+        Animal animal = animalRepository.findByIdForUpdate(id).orElseThrow(() -> new AnimalNotFoundException(id));
 
         animalMapper.updateEntity(dto, animal);
-
         Animal updatedAnimal = animalRepository.saveAndFlush(animal);
 
         return animalMapper.toResponse(updatedAnimal);
@@ -86,6 +83,7 @@ public class AnimalService {
         Animal animal = animalRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new AnimalNotFoundException(id));
 
+        // Impede a exclusão de animais adotados, preservando seus registros.
         if (animal.getStatus() == AnimalStatus.ADOPTED) {
             throw new AnimalAdoptedException(id);
         }

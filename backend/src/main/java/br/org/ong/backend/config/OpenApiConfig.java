@@ -7,17 +7,17 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 
 
+// Configura as informações gerais da documentação da API no Swagger.
 @Configuration
 public class OpenApiConfig {
-	
+
 	@Bean
 	public OpenAPI customOpenAPI() {
-		return new OpenAPI()
-				.info(new Info()
+		return new OpenAPI().info(new Info()
 						.title("API Aumigão")
-						.description("API REST para gerenciamento de animais disponiveis para adoção.")
+						.description("API REST para gerenciamento de animais disponíveis para adoção.")
 						.version("1.0.0"));
-				
+
 	}
 
 }

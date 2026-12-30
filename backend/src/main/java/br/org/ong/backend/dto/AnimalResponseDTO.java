@@ -8,6 +8,7 @@ import br.org.ong.backend.model.enums.Species;
 import br.org.ong.backend.model.enums.AnimalSize;
 import br.org.ong.backend.model.enums.AnimalStatus;
 
+// Representa os dados do animal retornados pela API, incluindo ID e timestamps.
 public record AnimalResponseDTO(
 
     Long id,

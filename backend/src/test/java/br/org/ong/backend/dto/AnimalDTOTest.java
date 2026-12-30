@@ -1,4 +1,3 @@
-
 package br.org.ong.backend.dto;
 
 import java.util.Collections;
@@ -19,23 +18,26 @@ import jakarta.validation.ValidatorFactory;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Testes unitários das regras de validação do AnimalDTO.
 class AnimalDTOTest {
 
     private static ValidatorFactory factory;
     private static Validator validator;
 
+    // Inicializa o validador uma única vez antes da execução dos testes.
     @BeforeAll
     static void inicializar() {
         factory = Validation.buildDefaultValidatorFactory();
         validator = factory.getValidator();
     }
 
+    // Libera os recursos utilizados pelo validador após os testes.
     @AfterAll
     static void finalizar() {
         factory.close();
     }
 
-    // Cria um animal com dados válidos.
+    // Cria um animal com dados válidos para utilização nos cenários de teste.
     private AnimalDTO criarAnimal() {
         AnimalDTO animal = new AnimalDTO();
 
@@ -56,7 +58,7 @@ class AnimalDTOTest {
         return animal;
     }
 
-    // Verifica se um campo ou elemento da lista possui erro.
+    // Verifica se um campo ou elemento da lista possui erro de validação.
     private boolean possuiErro(AnimalDTO animal, String campo) {
         return validator.validate(animal).stream()
             .anyMatch(erro -> {
@@ -220,6 +222,8 @@ class AnimalDTOTest {
     @Test
     void deveRejeitarImagemNula() {
         AnimalDTO animal = criarAnimal();
+
+        // Utiliza singletonList porque List.of não permite elementos nulos.
         animal.setImageUrls(Collections.singletonList(null));
 
         assertTrue(possuiErro(animal, "imageUrls"));

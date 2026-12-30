@@ -6,6 +6,7 @@ import br.org.ong.backend.model.enums.AnimalSize;
 import br.org.ong.backend.model.enums.AnimalStatus;
 import br.org.ong.backend.model.enums.Sex;
 import br.org.ong.backend.model.enums.Species;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -13,6 +14,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
+// Representa e valida os dados recebidos para cadastro e atualização de animais.
 public class AnimalDTO {
 
     @NotBlank(message = "O nome é obrigatório")
@@ -25,6 +27,7 @@ public class AnimalDTO {
     @Size(max = 40, message = "A raça deve ter até 40 caracteres")
     private String breed;
 
+    // A idade é representada em meses, com limite de 20 anos.
     @NotNull(message = "A idade é obrigatória")
     @PositiveOrZero(message = "A idade não pode ser negativa")
     @Max(value = 240, message = "A idade não pode ultrapassar 240 meses")
@@ -40,9 +43,12 @@ public class AnimalDTO {
     @Size(max = 500, message = "A descrição deve ter até 500 caracteres")
     private String description;
 
+    // Exige pelo menos uma imagem e impede elementos nulos ou vazios.
+    // A primeira imagem da lista representa a capa do animal.
     @NotEmpty(message = "É necessário informar pelo menos uma imagem")
     private List<@NotBlank(message = "A URL da imagem não pode estar vazia") String> imageUrls;
 
+    // Valores nulos representam informações desconhecidas.
     private Boolean neutered;
 
     private Boolean vaccinated;
@@ -148,5 +154,4 @@ public class AnimalDTO {
 		this.status = status;
 	}
 
-    
 }
