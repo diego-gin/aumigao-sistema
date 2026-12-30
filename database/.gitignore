@@ -1,0 +1,16 @@
+# Credenciais e dados locais
+.env
+.env.*
+!.env.example
+*.backup
+*.dump
+*.bak
+*.sql.gz
+*.sql.zip
+dump*.sql
+backup*.sql
+secrets/
+local/
+test-work/
+*.log
+.DS_Store
