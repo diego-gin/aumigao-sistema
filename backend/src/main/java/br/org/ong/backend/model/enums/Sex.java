@@ -1,6 +1,6 @@
-package br.org.ong.backend.model;
+package br.org.ong.backend.model.enums;
 
 public enum Sex {
-	M, F
-
+    MALE,
+    FEMALE
 }

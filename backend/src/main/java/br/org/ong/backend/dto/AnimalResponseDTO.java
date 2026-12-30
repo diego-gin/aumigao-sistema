@@ -1,21 +1,30 @@
 package br.org.ong.backend.dto;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.util.List;
 
-import br.org.ong.backend.model.Sex;
+import br.org.ong.backend.model.enums.Sex;
+import br.org.ong.backend.model.enums.Species;
+import br.org.ong.backend.model.enums.AnimalSize;
+import br.org.ong.backend.model.enums.AnimalStatus;
 
 public record AnimalResponseDTO(
 
-        Long id,
-        String name,
-        String species,
-        String breed,
-        Integer age,
-        Sex sex,
-        String description,
-        String status,
-        LocalDateTime createdAt,
-        LocalDateTime updatedAt
+    Long id,
+    String name,
+    Species species,
+    String breed,
+    Integer ageMonths,
+    Sex sex,
+    AnimalSize size,
+    String description,
+    List<String> imageUrls,
+    Boolean neutered,
+    Boolean vaccinated,
+    String specialNeeds,
+    AnimalStatus status,
+    OffsetDateTime createdAt,
+    OffsetDateTime updatedAt
 
 ) {
 }

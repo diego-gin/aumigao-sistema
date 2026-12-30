@@ -20,112 +20,145 @@
 
 ### 3.1. Disponibilidade da API
 
-| Método |  Endpoint  |  Acesso |
-|--------|------------|---------|
-|   GET  |/api/health | Público |
+| Método |  Endpoint   | Acesso  |
+|--------|-------------|-------- |
+| GET    | /api/health | Público |
 
 ### 3.2. Animais
 
-| Método |    Endpoint       |     Operação     | Acesso  |
+| Método |      Endpoint     |     Operação     | Acesso  |
 |--------|-------------------|------------------|---------|
-|   GET  | /api/animals      | Listar animais   | Público |
-|   GET  | /api/animals/{id} | Consultar animal | Público |
-|   POST | /api/animals      | Cadastrar animal | Admin   |
-|   PUT  | /api/animals/{id} | Atualizar animal | Admin   |
-| DELETE | /api/animals/{id} | Excluir anima    | Admin   |
+| GET    | /api/animals      | Listar animais   | Público |
+| GET    | /api/animals/{id} | Consultar animal | Público |
+| POST   | /api/animals      | Cadastrar animal | Admin   |
+| PUT    | /api/animals/{id} | Atualizar animal | Admin   |
+| DELETE | /api/animals/{id} | Excluir animal   | Admin   |
 
 ### 3.3. Autenticação
 
-|  Método  |    Endpoint      |         Operação             |
-|----------|------------------|------------------------------|
-|   POST   | /api/auth/login  | Autenticar administrador     |
-|   POST   | /api/auth/logout | Encerrar sessão              |
-|   GET    | /api/auth/me     | Consultar usuário autenticado|
+| Método |     Endpoint     |         Operação              |
+|--------|------------------|-------------------------------|
+| POST   | /api/auth/login  | Autenticar administrador      |
+| POST   | /api/auth/logout | Encerrar sessão               |
+| GET    | /api/auth/me     | Consultar usuário autenticado |
 
 ## 4. Estrutura dos dados de animais
 
-### 4.1. Dados de entradaa
+### 4.1. Dados de entrada
 
 Exemplo de JSON para cadastro e atualização:
 
 ```json
 {
     "name": "Thor",
-    "species": "Cachorro",
-    "breed": "Sem raça definida",
-    "age": 3,
-    "sex": "M",
+    "species": "DOG",
+    "breed": "Labrador",
+    "ageMonths": 36,
+    "sex": "MALE",
+    "size": "LARGE",
     "description": "Animal dócil",
-    "status": "Disponível"
+    "imageUrls": [
+        "https://example.com/thor1.jpg",
+        "https://example.com/thor2.jpg"
+    ],
+    "neutered": true,
+    "vaccinated": null,
+    "specialNeeds": null,
+    "status": "AVAILABLE"
 }
 ```
 
-### 4.2. Validações atuais
+### 4.2. Validações
 
-|    Campo    |  Tipo   | Obrigatório |         Regra            |
-|-------------|---------|-------------|--------------------------|
-| name        | String  |    Sim      | Máximo de 20 caracteres  |
-| species     | String  |    Sim      | Máximo de 50 caracteres  |
-| breed       | String  |    Não      | Máximo de 40 caracteres  |
-| age         | Integer |    Sim      | De 0 a 20 anos           |
-| sex         | Enum    |    Sim      | M ou F                   |
-| description | String  |    Não      | Máximo de 500 caracteres |
-| status      | String  |    Sim      | Máximo de 30 caracteres  |
+|    Campo     |     Tipo     | Obrigatório |           Regra               |
+|--------------|--------------|-------------|-------------------------------|
+| name         | String       |    Sim      | Máximo de 20 caracteres       |
+| species      | Enum         |    Sim      | DOG, CAT ou OTHER             |
+| breed        | String       |    Não      | Máximo de 40 caracteres       |
+| ageMonths    | Integer      |    Sim      | De 0 a 240 meses              |
+| sex          | Enum         |    Sim      | MALE ou FEMALE                |
+| size         | Enum         |    Sim      | SMALL, MEDIUM ou LARGE        |
+| description  | String       |    Sim      | Máximo de 500 caracteres      |
+| imageUrls    | List<String> |    Sim      | Pelo menos uma imagem         |
+| neutered     | Boolean      |    Não      | true, false ou null           |
+| vaccinated   | Boolean      |    Não      | true, false ou null           |
+| specialNeeds | String       |    Não      | Necessidades especiais        |
+| status       | Enum         |    Sim      | AVAILABLE, PENDING ou ADOPTED |
 
-- A idade é informada em anos.
-- A idade zero representa animais com menos de um ano.
-- M representa Macho.
-- F representa Fêmea.
-- Espécie e status são campos de texto livre.
-- Nome, espécie e status não podem estar vazios
-  ou conter apenas espaços.
-- Raça e descrição são opcionais.
+### 4.3. Valores permitidos
 
-### 4.3. Dados de saída propostos
+|  Campo  |          Valores            |
+|---------|-----------------------------|
+| species | DOG, CAT, OTHER             |
+| sex     | MALE, FEMALE                |
+| size    | SMALL, MEDIUM, LARGE        |
+| status  | AVAILABLE, PENDING, ADOPTED |
+
+### 4.4. Regras de negócio
+
+- A idade é representada em meses.
+- A primeira imagem da lista será utilizada como capa.
+- A lista de imagens não pode estar vazia.
+- Os elementos da lista de imagens não podem ser nulos ou vazios.
+- Valores nulos em vacinação e castração representam informações desconhecidas.
+- Animais adotados devem permanecer registrados no sistema.
+- O limite de idade de 240 meses deverá ser confirmado com a equipe.
+
+### 4.5. Dados de saída
 
 ```json
 {
     "id": 1,
     "name": "Thor",
-    "species": "Cachorro",
-    "breed": "Sem raça definida",
-    "age": 3,
-    "sex": "Macho",
+    "species": "DOG",
+    "breed": "Labrador",
+    "ageMonths": 36,
+    "sex": "MALE",
+    "size": "LARGE",
     "description": "Animal dócil",
-    "status": "Disponível",
-    "createdAt": "2026-12-25T18:00:00",
-    "updatedAt": "2026-12-25T18:00:00"
+    "imageUrls": [
+        "https://example.com/thor1.jpg",
+        "https://example.com/thor2.jpg"
+    ],
+    "neutered": true,
+    "vaccinated": null,
+    "specialNeeds": null,
+    "status": "AVAILABLE",
+    "createdAt": "2026-12-29T18:00:00Z",
+    "updatedAt": "2026-12-29T18:00:00Z"
 }
 ```
 
-Os campos id, createdAt e updatedAt serão
-gerenciados pelo backend..
+Os campos id, createdAt e updatedAt são gerados e gerenciados pelo sistema.
+
+As datas seguem o formato ISO 8601.
 
 ## 5. Códigos HTTP previstos
 
-| Código |          Significado           |
-|--------|--------------------------------|
-|  200   | Operação realizada com sucesso |
-|  201   | Registro criado                |
-|  204   | Operação concluída sem conteúdo| 
-|  400   | Dados inválidos                |
-|  401   | Usuário não autenticado        | 
-|  403   | Acesso não autorizado          |
-|  404   | Registro não encontrado        | 
-|  500   | Erro interno do servidor       | 
+| Código | Significado |
+|--------|-------------|
+| 200    | Operação realizada com sucesso  |
+| 201    | Registro criado                 |
+| 204    | Operação concluída sem conteúdo |
+| 400    | Dados inválidos                 |
+| 401    | Usuário não autenticado         |
+| 403    | Acesso não autorizado           |
+| 404    | Registro não encontrado         |
+| 409    | Conflito com regras de negócio  |
+| 500    | Erro interno do servidor        |
 
-## 6. Tratamento de erros de validação
+## 6. Tratamento de erros
 
-Exemplo de resposta HTTP 400
+### 6.1. HTTP 400 - Dados inválidos
 
 ```json
 {
     "name": "O nome é obrigatório",
-    "age": "A idade não pode ser negativa"
+    "ageMonths": "A idade não pode ser negativa"
 }
 ```
 
-Exemplo de resposta HTTP 400 para JSON inválido ou valores incompatíveis com os tipos esperados:
+### 6.2. HTTP 400 - JSON ou valores inválidos
 
 ```json
 {
@@ -133,7 +166,7 @@ Exemplo de resposta HTTP 400 para JSON inválido ou valores incompatíveis com o
 }
 ```
 
-Resposta HTTP 404 prevista para consultas, atualizações ou exclusões de animais inexistentes:
+### 6.3. HTTP 404 - Animal não encontrado
 
 ```json
 {
@@ -155,22 +188,27 @@ Resposta HTTP 404 prevista para consultas, atualizações ou exclusões de anima
 
 - [x] Configuração do Spring Boot
 - [x] Endpoint de disponibilidade
-- [x] DTO de animais
+- [x] DTO de animais atualizado
+- [x] Enums alinhados ao MVP
 - [x] Validação de dados
-- [x] Tratamento de erros de validação
+- [x] Tratamento de exceções
 - [x] Testes unitários do DTO
 - [x] Configuração do Swagger
-- [ ] Integração com PostgreSQL
+- [ ] Entidade Animal
+- [ ] Repository
+- [ ] Service
+- [ ] Controller
 - [ ] CRUD de animais
+- [ ] Integração com PostgreSQL
 - [ ] Autenticação administrativa
 - [ ] Autorização
 - [ ] Testes integrados
 
 ## 9. Definições pendentes
 
-- Confirmar os campos obrigatórios.
-- Alinhar os tipos Java com os tipos PostgreSQL.
-- Confirmar o formato das datas e o fuso horário.
+- Confirmar o tipo definitivo dos identificadores.
+- Confirmar o limite de idade dos animais.
+- Validar a integração do campo image_urls com Hibernate.
+- Definir o comportamento de exclusão de animais adotados.
 - Definir os contratos JSON de autenticação.
-- Definir as configurações de sessão e segurança.
-- Validar os contratos com a equipe de frontend e banco de dados.
+- Validar os contratos com as equipes de frontend e banco de dados.
