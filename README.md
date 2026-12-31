@@ -1,8 +1,4 @@
-\# Aumigão
+# Aumigão
 
-
-
-Plataforma web de gestão e adoção de animais,
-
-desenvolvida como projeto extensionista da UNINTER.
+Plataforma web de gestão e adoção de animais, desenvolvida como projeto extensionista da UNINTER.
 
