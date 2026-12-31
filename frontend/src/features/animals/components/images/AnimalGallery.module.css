@@ -1,0 +1,115 @@
+.gallery {
+  --gallery-height: clamp(240px, 42vw, 560px);
+  --gallery-gap: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.viewer {
+  position: relative;
+  min-width: 0;
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--gallery-gap);
+  touch-action: pan-y pinch-zoom;
+}
+
+.slide {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: var(--gallery-height);
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  user-select: none;
+}
+
+.previous,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #333;
+
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.previous {
+  left: 16px;
+}
+
+.next {
+  right: 16px;
+}
+
+.previous:disabled,
+.next:disabled {
+  visibility: hidden;
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.indicator[aria-pressed="true"]::before {
+  background: #333;
+}

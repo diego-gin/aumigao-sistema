@@ -1,15 +1,17 @@
-export default function PublicLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import PublicHeader from "@/components/layout/public/PublicHeader";
+import PublicFooter from "@/components/layout/public/PublicFooter";
+import styles from "@/components/layout/public/PublicLayout.module.css";
+
+export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <header>Instituto Aumigão</header>
+    <div className={styles.layout}>
+      <PublicHeader />
 
-      {children}
+      <main className={styles.main}>
+        {children}
+      </main>
 
-      <footer>Instituto Aumigão</footer>
-    </>
+      <PublicFooter />
+    </div>
   );
 }

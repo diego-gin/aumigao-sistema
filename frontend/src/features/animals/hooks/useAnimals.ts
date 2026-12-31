@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import type { Animal, AnimalInput } from "../types/animal";
-
 import { getAnimals, createAnimal, updateAnimal, deleteAnimal } from "../services/animalService";
 
 export function useAnimals() {
@@ -24,13 +22,13 @@ export function useAnimals() {
     setAnimals((current) => [...current, animal]);
   }
 
-  async function update(id: string, input: AnimalInput) {
+  async function update(id: number, input: AnimalInput) {
     const updated = await updateAnimal(id, input);
 
     setAnimals((current) => current.map((animal) => (animal.id === id ? updated : animal)));
   }
 
-  async function remove(id: string) {
+  async function remove(id: number) {
     await deleteAnimal(id);
 
     setAnimals((current) => current.filter((animal) => animal.id !== id));

@@ -65,18 +65,14 @@ export default function FilterControls({ filters, onChange, onReset }: FilterCon
       </select>
 
       <select
-        aria-label="Status"
         value={filters.status}
         onChange={(event) =>
-          onChange({
-            ...filters,
-            status: event.target.value as Filters["status"],
-          })
+          onChange({ ...filters, status: event.target.value as Filters["status"] })
         }
       >
         <option value="">Todos os status</option>
         <option value="AVAILABLE">Disponível</option>
-        <option value="PENDING">Em processo de adoção</option>
+        <option value="PENDING">Pendente</option>
         <option value="ADOPTED">Adotado</option>
       </select>
 

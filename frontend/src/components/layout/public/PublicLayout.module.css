@@ -1,0 +1,34 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.layout > header,
+.layout > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+}
+
+.layout > header {
+  border-bottom: 1px solid #ddd;
+}
+
+.layout > footer {
+  border-top: 1px solid #ddd;
+}
+
+.layout nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}

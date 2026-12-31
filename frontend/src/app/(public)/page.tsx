@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main>
+    <section>
       <h1>Instituto Aumigão</h1>
-    </main>
+    </section>
   );
 }

@@ -2,7 +2,7 @@ import type { Animal } from "../types/animal";
 
 export const mockAnimals: Animal[] = [
   {
-    id: "1",
+    id: 1,
     name: "Mel",
     species: "DOG",
     breed: null,
@@ -19,7 +19,7 @@ export const mockAnimals: Animal[] = [
     updated_at: "2026-12-20T10:00:00Z",
   },
   {
-    id: "2",
+    id: 2,
     name: "Thor",
     species: "DOG",
     breed: null,
@@ -36,7 +36,7 @@ export const mockAnimals: Animal[] = [
     updated_at: "2026-12-21T10:00:00Z",
   },
   {
-    id: "3",
+    id: 3,
     name: "Luna",
     species: "CAT",
     breed: null,

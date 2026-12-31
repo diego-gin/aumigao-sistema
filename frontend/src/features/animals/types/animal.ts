@@ -7,7 +7,7 @@ export type AnimalSize = "SMALL" | "MEDIUM" | "LARGE";
 export type AnimalStatus = "AVAILABLE" | "PENDING" | "ADOPTED";
 
 export interface Animal {
-  id: string;
+  id: number;
   name: string;
   species: AnimalSpecies;
   breed: string | null;
