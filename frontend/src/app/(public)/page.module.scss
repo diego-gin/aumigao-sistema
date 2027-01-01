@@ -1,0 +1,114 @@
+@use "../../config/breakpoints" as bp;
+
+.home {
+  /* Layout settings */
+  --home-max-width: var(--content-max-width);
+  --section-gap: clamp(2rem, 4vw, 4rem);
+  --card-gap: 1rem;
+  --card-padding: 1.5rem;
+  --text-max-width: 65ch;
+
+  /* Card settings */
+  --action-columns: 3;
+  --action-card-min-height: 10rem;
+  --about-columns: 2;
+  --about-card-min-height: 16rem;
+
+  container-type: inline-size;
+  container-name: home;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+/* Contained sections */
+
+.intro,
+.actions,
+.about,
+.contact,
+.supporters {
+  width: min(calc(100% - var(--content-gutter) * 2), var(--home-max-width));
+  margin-inline: auto;
+}
+
+/* Hero */
+
+.hero {
+  background-color: #eee;
+}
+
+/* Institutional introduction */
+
+.intro,
+.contact,
+.supporters {
+  text-align: center;
+}
+
+.intro p,
+.supporters p {
+  max-width: var(--text-max-width);
+  margin-inline: auto;
+}
+
+/* Card grids */
+
+.actions,
+.about {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.actions {
+  grid-template-columns: repeat(var(--action-columns), minmax(0, 1fr));
+}
+
+.about {
+  grid-template-columns: repeat(var(--about-columns), minmax(0, 1fr));
+}
+
+/* Cards */
+
+.actionCard,
+.aboutCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--card-padding);
+  border: 1px solid #ddd;
+  color: inherit;
+  text-decoration: none;
+}
+
+.actionCard {
+  min-height: var(--action-card-min-height);
+}
+
+.aboutCard {
+  min-height: var(--about-card-min-height);
+}
+
+.actionCard h2,
+.aboutCard h2 {
+  margin-top: 0;
+}
+
+.actionCard p,
+.aboutCard p {
+  margin-bottom: 0;
+}
+
+/* Responsive card layouts */
+
+@container home (width < #{bp.$home}) {
+  .actions {
+    --action-columns: 1;
+  }
+
+  .about {
+    --about-columns: 1;
+  }
+}

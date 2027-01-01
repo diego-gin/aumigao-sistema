@@ -1,0 +1,88 @@
+@use "sass:math";
+@use "../../config/breakpoints" as bp;
+
+/* Banner settings */
+$max-width: 120rem;
+$ratio: 3.5;
+$height-compensation: 0.4;
+
+/* Height calculations */
+$max-height: math.div($max-width, $ratio);
+$mobile-height: math.div(bp.$hero, $ratio) * (1 + $height-compensation);
+$height-slope: math.div($max-height - $mobile-height, $max-width - bp.$hero);
+
+.carousel {
+  --hero-max-width: #{$max-width};
+
+  --hero-height: clamp(
+    #{$mobile-height},
+    calc(#{$mobile-height} + #{$height-slope} * (100cqw - #{bp.$hero})),
+    #{$max-height}
+  );
+
+  container-type: inline-size;
+  container-name: hero;
+}
+
+.viewport {
+  height: var(--hero-height);
+}
+
+.banner {
+  max-width: $max-width;
+  height: var(--hero-height);
+}
+
+.ctaArea {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  width: min(calc(100% - var(--content-gutter) * 2), var(--hero-content-max-width));
+  height: var(--hero-height);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.cta {
+  pointer-events: auto;
+  color: white;
+}
+
+/* Mobile layout */
+@container hero (width <= #{bp.$hero}) {
+  .viewport {
+    height: auto;
+  }
+
+  .carousel .track {
+    align-items: stretch;
+  }
+
+  .slide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .banner {
+    flex-shrink: 0;
+  }
+
+  .ctaArea {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex: 1;
+    align-items: stretch;
+  }
+
+  .ctaArea .cta {
+    align-items: center;
+    justify-content: center;
+    max-width: none;
+    width: 100%;
+    text-align: center;
+    color: inherit;
+    background-color: var(--mobile-background);
+  }
+}

@@ -1,4 +1,7 @@
 .layout {
+  --content-max-width: 80rem;
+  --content-gutter: clamp(1rem, 3vw, 2rem);
+
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -9,26 +12,7 @@
   min-width: 0;
 }
 
-.layout > header,
-.layout > footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 24px;
-}
-
-.layout > header {
-  border-bottom: 1px solid #ddd;
-}
-
-.layout > footer {
-  border-top: 1px solid #ddd;
-}
-
-.layout nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+.container {
+  width: min(calc(100% - var(--content-gutter) * 2), var(--content-max-width));
+  margin-inline: auto;
 }

@@ -1,0 +1,17 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.searchBar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+}
+
+.searchBar button {
+  padding: 0.5em 1em;
+  cursor: pointer;
+}

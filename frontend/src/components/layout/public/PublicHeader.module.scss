@@ -1,0 +1,223 @@
+@use "../../../config/breakpoints" as bp;
+
+:export {
+  headerBreakpoint: bp.$header;
+}
+
+.mainHeader,
+.compactHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "logo actions";
+  align-items: center;
+  gap: 0.5rem;
+  height: 4.375rem;
+  padding-inline: max(var(--content-gutter), calc((100% - var(--content-max-width)) / 2));
+  background-color: white;
+}
+
+.mainHeader {
+  position: relative;
+  z-index: 100;
+}
+
+.compactHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 101;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 250ms ease-in-out,
+    visibility 0s 250ms;
+}
+
+.compactHeader[data-visible="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.logo {
+  grid-area: logo;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.donation {
+  padding: 0.5em 1em;
+  white-space: nowrap;
+}
+
+.search,
+.socialLinks,
+.navigation {
+  display: none;
+}
+
+/* Mobile controls */
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1.5rem;
+  height: 1.125rem;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transition:
+    transform 250ms ease-in-out,
+    opacity 250ms ease-in-out;
+}
+
+.hamburger[data-open="true"] span:first-child {
+  transform: translateY(calc(0.5625rem - 1px)) rotate(45deg);
+}
+
+.hamburger[data-open="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger[data-open="true"] span:last-child {
+  transform: translateY(calc(-0.5625rem + 1px)) rotate(-45deg);
+}
+
+/* Mobile panels */
+
+.mobilePanels {
+  position: fixed;
+  inset: 4.375rem 0 0;
+  z-index: 99;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 250ms;
+}
+
+.mobilePanels[data-open="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 35%);
+  opacity: 0;
+  transition: opacity 250ms ease-in-out;
+}
+
+.mobilePanels[data-open="true"] .overlay {
+  opacity: 1;
+}
+
+.searchPanel {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 1rem;
+  background-color: white;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms ease-in-out,
+    visibility 0s 250ms;
+}
+
+.searchPanel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Desktop */
+
+@media (min-width: bp.$header) {
+  .mainHeader,
+  .compactHeader {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .mainHeader {
+    min-height: 10rem;
+    grid-template-areas:
+      "logo . actions"
+      "navigation navigation navigation";
+  }
+
+  .compactHeader {
+    min-height: 4.375rem;
+    grid-template-areas: "logo navigation actions";
+    padding-block: 0.5rem;
+  }
+
+  .mainHeader .logo {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .search {
+    display: block;
+    width: 12rem;
+    min-width: 0;
+    transition: width 250ms ease-in-out;
+  }
+
+  .search:focus-within {
+    width: 14.4rem;
+  }
+
+  .socialLinks {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .navigation {
+    display: block;
+    grid-area: navigation;
+    min-width: 0;
+  }
+
+  .mobileControls,
+  .mobilePanels {
+    display: none;
+  }
+}
