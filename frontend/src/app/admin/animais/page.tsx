@@ -1,4 +1,4 @@
-import AnimalManager from "@/features/animals/components/AnimalManager";
+import AnimalManager from "@/features/admin/animals/AnimalManager";
 
 export default function Animals() {
   return (

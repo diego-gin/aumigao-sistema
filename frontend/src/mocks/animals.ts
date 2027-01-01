@@ -1,4 +1,4 @@
-import type { Animal } from "../types/animal";
+import type { Animal } from "@/types/animal";
 
 export const mockAnimals: Animal[] = [
   {

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import type { Animal, AnimalInput } from "../types/animal";
-import ImageManager from "./images/ImageManager";
-import type { EditableImage } from "../types/images";
-import { persistImages, discardImages } from "../services/imagePersistence";
+import type { Animal, AnimalInput } from "@/types/animal";
+import ImageManager from "@/components/images/ImageManager";
+import type { EditableImage } from "@/types/images";
+import { persistImages, discardImages } from "@/services/imagePersistence";
 
 interface AnimalFormProps {
   animal?: Animal;

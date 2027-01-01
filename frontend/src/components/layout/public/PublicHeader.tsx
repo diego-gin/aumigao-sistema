@@ -2,13 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+
+import { FEATURES } from "@/config/features";
+
+import SearchBar from "@/components/search/SearchBar";
+
 import MainHeader from "./MainHeader";
 import CompactHeader from "./CompactHeader";
 import MobileMenu from "./MobileMenu";
-import SearchBar from "@/components/search/SearchBar";
+
 import styles from "./PublicHeader.module.scss";
 
 type MobilePanel = "menu" | "search" | null;
+
 
 const SCROLL_TOLERANCE = 5;
 
@@ -104,28 +110,30 @@ export default function PublicHeader() {
 
   const mobileControls = (
     <div className={styles.mobileControls}>
-      <button
-        type="button"
-        className={styles.iconButton}
-        aria-label={panel === "search" ? "Fechar busca" : "Abrir busca"}
-        aria-expanded={panel === "search"}
-        aria-controls="mobile-search"
-        onClick={() => togglePanel("search")}
-      >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden="true"
+      {FEATURES.searchEnabled && (
+        <button
+          type="button"
+          className={styles.iconButton}
+          aria-label={panel === "search" ? "Fechar busca" : "Abrir busca"}
+          aria-expanded={panel === "search"}
+          aria-controls="mobile-search"
+          onClick={() => togglePanel("search")}
         >
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m16 16 5 5" />
-        </svg>
-      </button>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 5 5" />
+          </svg>
+        </button>
+      )}
 
       <button
         type="button"
@@ -159,30 +167,32 @@ export default function PublicHeader() {
         mobileControls={mobileControls}
       />
 
-      <div
-        className={styles.mobilePanels}
-        data-open={panel !== null}
-      >
+      {FEATURES.searchEnabled && (
         <div
-          className={styles.overlay}
-          onClick={closePanel}
-          aria-hidden="true"
-        />
-
-        <MobileMenu
-          open={panel === "menu"}
-          onClose={closePanel}
-        />
-
-        <div
-          id="mobile-search"
-          className={styles.searchPanel}
-          data-open={panel === "search"}
-          inert={panel !== "search"}
+          className={styles.mobilePanels}
+          data-open={panel !== null}
         >
-          <SearchBar key={pathname} />
+          <div
+            className={styles.overlay}
+            onClick={closePanel}
+            aria-hidden="true"
+          />
+
+          <MobileMenu
+            open={panel === "menu"}
+            onClose={closePanel}
+          />
+
+          <div
+            id="mobile-search"
+            className={styles.searchPanel}
+            data-open={panel === "search"}
+            inert={panel !== "search"}
+          >
+            <SearchBar key={pathname} />
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

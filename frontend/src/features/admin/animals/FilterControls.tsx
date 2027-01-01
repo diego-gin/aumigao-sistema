@@ -1,4 +1,4 @@
-import type { AnimalFilters as Filters } from "../types/filters";
+import type { AnimalFilters as Filters } from "./filters";
 
 interface FilterControlsProps {
   filters: Filters;

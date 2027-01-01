@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { useImageUrl } from "../../hooks/useImageUrl";
-import { getCoverImage } from "../../utils/images";
-import type { EditableImage } from "../../types/images";
+import { useImageUrl } from "@/hooks/useImageUrl";
+import { getCoverImage } from "@/utils/images";
+import type { EditableImage } from "@/types/images";
 import styles from "./AnimalGallery.module.css";
 
 interface AnimalGalleryProps {

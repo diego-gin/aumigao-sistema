@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import AnimalCharacteristics from "./AnimalCharacteristics";
-import AnimalGallery from "./images/AnimalGallery";
-import { speciesLabels, sexLabels } from "../utils/labels";
-import { formatAge } from "../utils/format";
-import type { Animal } from "../types/animal";
+import AnimalGallery from "./AnimalGallery";
+import { speciesLabels, sexLabels } from "@/utils/labels";
+import { formatAge } from "./format";
+import type { Animal } from "@/types/animal";
 
 interface AnimalDetailsProps {
   animal: Animal;

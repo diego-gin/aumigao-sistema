@@ -1,9 +1,15 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import PublicNavbar from "./PublicNavbar";
-import SearchBar from "@/components/search/SearchBar";
+
+import { FEATURES } from "@/config/features";
 import { institution } from "@/config/institution";
+
+import SearchBar from "@/components/search/SearchBar";
+
+import PublicNavbar from "./PublicNavbar";
+
 import styles from "./PublicHeader.module.scss";
+
 
 interface MainHeaderProps {
   mobileControls: ReactNode;
@@ -17,9 +23,11 @@ export default function MainHeader({ mobileControls }: MainHeaderProps) {
       </Link>
 
       <div className={styles.actions}>
-        <div className={styles.search}>
-          <SearchBar />
-        </div>
+        {FEATURES.searchEnabled && (
+          <div className={styles.search}>
+            <SearchBar />
+          </div>
+        )}
 
         <Link href="/doacoes" className={styles.donation}>
           Faça uma doação

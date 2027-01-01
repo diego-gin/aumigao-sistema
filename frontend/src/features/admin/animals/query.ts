@@ -1,5 +1,5 @@
-import type { Animal } from "../types/animal";
-import type { AnimalFilters } from "../types/filters";
+import type { Animal } from "@/types/animal";
+import type { AnimalFilters } from "./filters";
 
 export function filterAndSortAnimals(animals: Animal[], filters: AnimalFilters): Animal[] {
   const search = filters.search.trim().toLowerCase();

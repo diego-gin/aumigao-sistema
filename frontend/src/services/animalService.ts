@@ -1,6 +1,6 @@
 import { mockAnimals } from "../mocks/animals";
-import type { Animal, AnimalInput } from "../types/animal";
-import { discardImages } from "./imagePersistence";
+import type { Animal, AnimalInput } from "@/types/animal";
+import { discardImages } from "@/services/imagePersistence";
 
 const STORAGE_KEY = "aumigao_mock_animals";
 

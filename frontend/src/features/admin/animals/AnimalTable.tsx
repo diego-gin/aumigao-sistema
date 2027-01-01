@@ -2,7 +2,7 @@ import type {
   Animal,
   AnimalSpecies,
   AnimalStatus,
-} from "../types/animal";
+} from "@/types/animal";
 
 interface AnimalTableProps {
   animals: Animal[];

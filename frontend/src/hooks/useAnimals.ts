@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Animal, AnimalInput } from "../types/animal";
+import type { Animal, AnimalInput } from "@/types/animal";
 import { getAnimals, createAnimal, updateAnimal, deleteAnimal } from "../services/animalService";
 
 export function useAnimals() {

@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 import { useParams, useRouter, notFound } from "next/navigation";
-import AnimalDetails from "@/features/animals/components/AnimalDetails";
-import { useAnimal } from "@/features/animals/hooks/useAnimal";
-import { getAnimalUrl } from "@/features/animals/utils/urls";
+import { useAnimal } from "@/hooks/useAnimal";
+import AnimalDetails from "@/features/public/adoption/AnimalDetails";
+import { getAnimalUrl } from "@/features/public/adoption/urls";
 
 interface AnimalPageProps {
   id: number;

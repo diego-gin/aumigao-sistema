@@ -1,4 +1,4 @@
-import type { AnimalSpecies, AnimalSex, AnimalSize } from "../types/animal";
+import type { AnimalSpecies, AnimalSex, AnimalSize } from "@/types/animal";
 
 export const speciesLabels: Record<AnimalSpecies, string> = {
   DOG: "Cão",

@@ -1,10 +1,8 @@
 import Link from "next/link";
-import HeroCarousel, { type HeroBanner } from "@/components/hero/HeroCarousel";
+import { FEATURES } from "@/config/features";
+import HeroCarousel, { type HeroBanner } from "@/features/public/hero/HeroCarousel";
 import styles from "./page.module.scss";
 
-const HERO_SETTINGS = {
-  ctaEnabled: false,
-};
 
 const banners: HeroBanner[] = [
   {
@@ -49,10 +47,7 @@ export default function HomePage() {
   return (
     <div className={styles.home}>
       <section className={styles.hero}>
-        <HeroCarousel
-          banners={banners}
-          ctaEnabled={HERO_SETTINGS.ctaEnabled}
-        />
+        <HeroCarousel banners={banners} ctaEnabled={FEATURES.ctaEnabled} />
       </section>
 
       <section className={styles.intro}>

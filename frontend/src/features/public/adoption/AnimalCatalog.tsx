@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { useAnimals } from "../hooks/useAnimals";
-import type { Animal } from "../types/animal";
+import { useAnimals } from "@/hooks/useAnimals";
+import type { Animal } from "@/types/animal";
 import AnimalCard from "./AnimalCard";
 import styles from "./AnimalCatalog.module.css";
 

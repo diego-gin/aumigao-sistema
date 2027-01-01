@@ -1,4 +1,4 @@
-import type { AnimalSpecies, AnimalSex, AnimalSize, AnimalStatus } from "./animal";
+import type { AnimalSpecies, AnimalSex, AnimalSize, AnimalStatus } from "@/types/animal";
 
 export type AnimalSort = "NAME_ASC" | "NAME_DESC" | "AGE_ASC" | "AGE_DESC" | "CREATED_DESC" | "UPDATED_DESC";
 

@@ -6,10 +6,10 @@ import FilterControls from "./FilterControls";
 import AnimalTable from "./AnimalTable";
 import AnimalForm from "./AnimalForm";
 
-import { useAnimals } from "../hooks/useAnimals";
-import type { Animal, AnimalInput } from "../types/animal";
-import { defaultFilters } from "../types/filters";
-import { filterAndSortAnimals } from "../utils/query";
+import { useAnimals } from "@/hooks/useAnimals";
+import type { Animal, AnimalInput } from "@/types/animal";
+import { defaultFilters } from "./filters";
+import { filterAndSortAnimals } from "./query";
 
 export default function AnimalManager() {
   const {

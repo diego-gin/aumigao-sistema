@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getAnimalById } from "../services/animalService";
-import type { Animal } from "../types/animal";
+import type { Animal } from "@/types/animal";
 
 export function useAnimal(id: number) {
   const [animal, setAnimal] = useState<Animal | null>(null);

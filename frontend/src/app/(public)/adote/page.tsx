@@ -1,4 +1,4 @@
-import AnimalCatalog from "@/features/animals/components/AnimalCatalog";
+import AnimalCatalog from "@/features/public/adoption/AnimalCatalog";
 
 export default function AdoptionPage() {
   return (

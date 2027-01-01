@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { getAnimalUrl } from "../utils/urls";
+import { getAnimalUrl } from "./urls";
 import { useMemo } from "react";
-import { useImageUrl } from "../hooks/useImageUrl";
-import { getCoverImage } from "../utils/images";
-import { formatAge } from "../utils/format";
-import type { Animal } from "../types/animal";
-import type { EditableImage } from "../types/images";
+import { useImageUrl } from "@/hooks/useImageUrl";
+import { getCoverImage } from "@/utils/images";
+import { formatAge } from "./format";
+import type { Animal } from "@/types/animal";
+import type { EditableImage } from "@/types/images";
 
 interface AnimalCardProps {
   animal: Animal;
