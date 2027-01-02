@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+
 import styles from "./HeroCTA.module.css";
+
 
 export interface HeroCTAData {
   title: string;

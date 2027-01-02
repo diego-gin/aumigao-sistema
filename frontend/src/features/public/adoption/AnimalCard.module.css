@@ -1,0 +1,14 @@
+/* Settings */
+
+.image {
+  --image-ratio: 4 / 3;
+}
+
+/* Image */
+
+.image {
+  width: 100%;
+  aspect-ratio: var(--image-ratio);
+  background-size: cover;
+  background-position: center;
+}

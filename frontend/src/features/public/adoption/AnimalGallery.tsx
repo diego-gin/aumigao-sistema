@@ -7,6 +7,7 @@ import { getCoverImage } from "@/utils/images";
 import type { EditableImage } from "@/types/images";
 import styles from "./AnimalGallery.module.css";
 
+
 interface AnimalGalleryProps {
   images: string[];
   name: string;

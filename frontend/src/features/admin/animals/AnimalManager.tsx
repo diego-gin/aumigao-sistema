@@ -11,6 +11,7 @@ import type { Animal, AnimalInput } from "@/types/animal";
 import { defaultFilters } from "./filters";
 import { filterAndSortAnimals } from "./query";
 
+
 export default function AnimalManager() {
   const {
     animals,

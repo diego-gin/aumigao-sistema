@@ -1,15 +1,19 @@
 @use "sass:math";
 @use "../../../config/breakpoints" as bp;
 
-/* Banner settings */
+/* Settings */
+
 $max-width: 120rem;
 $ratio: 3.5;
 $height-compensation: 0.4;
 
 /* Height calculations */
+
 $max-height: math.div($max-width, $ratio);
 $mobile-height: math.div(bp.$hero, $ratio) * (1 + $height-compensation);
 $height-slope: math.div($max-height - $mobile-height, $max-width - bp.$hero);
+
+/* Carousel */
 
 .carousel {
   --hero-max-width: #{$max-width};
@@ -28,10 +32,14 @@ $height-slope: math.div($max-height - $mobile-height, $max-width - bp.$hero);
   height: var(--hero-height);
 }
 
+/* Banner */
+
 .banner {
   max-width: $max-width;
   height: var(--hero-height);
 }
+
+/* CTA */
 
 .ctaArea {
   position: absolute;
@@ -49,7 +57,10 @@ $height-slope: math.div($max-height - $mobile-height, $max-width - bp.$hero);
   color: white;
 }
 
-/* Mobile layout */
+/* Container queries */
+
+// Mobile layout
+
 @container hero (width <= #{bp.$hero}) {
   .viewport {
     height: auto;
@@ -84,5 +95,32 @@ $height-slope: math.div($max-height - $mobile-height, $max-width - bp.$hero);
     text-align: center;
     color: inherit;
     background-color: var(--mobile-background);
+  }
+}
+
+// Ultrawide background extension
+
+@container hero (width > #{$max-width}) {
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--hero-height);
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: blur(var(--background-blur));
+    transform: scale(var(--background-scale));
+    z-index: -1;
+  }
+
+  .banner {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--background-blend),
+      black calc(100% - var(--background-blend)),
+      transparent
+    );
   }
 }

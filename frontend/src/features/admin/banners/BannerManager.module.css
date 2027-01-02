@@ -1,0 +1,107 @@
+/* Settings */
+
+.manager {
+  --manager-gap: 1rem;
+  --item-gap: 0.75rem;
+  --thumbnail-width: 18rem;
+  --thumbnail-ratio: 3.5;
+  --handle-size: 2rem;
+  --inactive-opacity: 0.5;
+}
+
+/* Manager */
+
+.manager {
+  display: flex;
+  flex-direction: column;
+  gap: var(--manager-gap);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+/* Banner list */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--item-gap);
+  min-width: 0;
+}
+
+.item[data-dragging="true"] {
+  z-index: 1;
+}
+
+/* Thumbnail */
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  flex: 0 1 var(--thumbnail-width);
+  min-width: 0;
+  max-width: var(--thumbnail-width);
+  aspect-ratio: var(--thumbnail-ratio);
+  background-color: #eee;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.thumbnail[data-active="false"] {
+  opacity: var(--inactive-opacity);
+}
+
+/* Drag handle */
+
+.dragHandle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--handle-size);
+  height: var(--handle-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.dragHandle:disabled {
+  cursor: default;
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--item-gap);
+}
+
+.visibility {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}

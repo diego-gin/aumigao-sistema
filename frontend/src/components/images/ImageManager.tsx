@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   DndContext,
   closestCenter,
@@ -8,9 +9,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-
 import type { DragEndEvent } from "@dnd-kit/core";
-
 import {
   SortableContext,
   arrayMove,
@@ -18,11 +17,14 @@ import {
   sortableKeyboardCoordinates,
 } from "@dnd-kit/sortable";
 
-import { useState } from "react";
+import type { EditableImage, PendingImage } from "@/types/images";
+
 import ImagePreview from "./ImagePreview";
 import ImageUpload from "./ImageUpload";
 import ImageThumbnail from "./ImageThumbnail";
-import type { EditableImage, PendingImage } from "../../types/images";
+
+import styles from "./ImageManager.module.css";
+
 
 interface ImageManagerProps {
   images: EditableImage[];
@@ -83,16 +85,16 @@ export default function ImageManager({
   }
 
   return (
-    <section>
+    <section className={styles.manager}>
       <h3>Fotografias</h3>
 
-      <ImageUpload onSelect={handleSelect} />
+      <ImageUpload onSelect={handleSelect} disabled={disabled} />
 
       <p>{images.length} fotografia(s)</p>
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={images.map((image) => image.id)} strategy={rectSortingStrategy}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <div className={styles.list}>
             {images.map((image, index) => (
               <ImageThumbnail
                 key={image.id}

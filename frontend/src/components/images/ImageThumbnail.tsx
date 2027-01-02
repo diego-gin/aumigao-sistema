@@ -2,8 +2,12 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useImageUrl } from "../../hooks/useImageUrl";
-import type { EditableImage } from "../../types/images";
+
+import { useImageUrl } from "@/hooks/useImageUrl";
+import type { EditableImage } from "@/types/images";
+
+import styles from "./ImageThumbnail.module.css";
+
 
 interface ImageThumbnailProps {
   image: EditableImage;
@@ -37,17 +41,17 @@ export default function ImageThumbnail({
   return (
     <div
       ref={setNodeRef}
+      className={styles.thumbnail}
+      data-dragging={isDragging}
       style={{
-        position: "relative",
-        width: 120,
         transform: CSS.Transform.toString(transform),
         transition,
-        zIndex: isDragging ? 1 : 0,
-        opacity: isDragging ? 0.8 : 1,
       }}
     >
       <button
         type="button"
+        className={styles.image}
+        disabled={disabled}
         {...attributes}
         {...listeners}
         aria-label={`Visualizar ou mover fotografia ${index + 1}`}
@@ -57,15 +61,7 @@ export default function ImageThumbnail({
           }
         }}
         style={{
-          display: "block",
-          width: "100%",
-          aspectRatio: "1",
-          padding: 0,
           backgroundImage: url ? `url("${url}")` : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          cursor: isDragging ? "grabbing" : "grab",
-          touchAction: "none",
         }}
       >
         {error ? (
@@ -77,13 +73,10 @@ export default function ImageThumbnail({
 
       <button
         type="button"
+        className={styles.removeButton}
+        disabled={disabled}
         onClick={onRemove}
         aria-label={`Remover fotografia ${index + 1}`}
-        style={{
-          position: "absolute",
-          top: 4,
-          right: 4,
-        }}
       >
         ×
       </button>

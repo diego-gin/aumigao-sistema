@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import PublicNavbar from "./PublicNavbar";
+
 import { institution } from "@/config/institution";
+
+import PublicNavbar from "./PublicNavbar";
+
 import styles from "./PublicHeader.module.scss";
+
 
 interface CompactHeaderProps {
   visible: boolean;

@@ -1,14 +1,26 @@
+/* Settings */
+
+.menuPanel {
+  --menu-max-width: 24.375rem;
+  --menu-padding: 1rem;
+  --link-padding: 1rem;
+  --transition-duration: 250ms;
+  --transition-easing: ease-in-out;
+}
+
+/* Menu panel */
+
 .menuPanel {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(100%, 24.375rem);
+  width: min(100%, var(--menu-max-width));
   overflow-y: auto;
   background-color: white;
   transform: translateX(100%);
   visibility: hidden;
   transition:
-    transform 250ms ease-in-out,
-    visibility 0s 250ms;
+    transform var(--transition-duration) var(--transition-easing),
+    visibility 0s var(--transition-duration);
 }
 
 .menuPanel[data-open="true"] {
@@ -17,15 +29,17 @@
   transition-delay: 0s;
 }
 
+/* Links */
+
 .links {
   margin: 0;
-  padding: 1rem;
+  padding: var(--menu-padding);
   list-style: none;
 }
 
 .links a {
   display: block;
-  padding: 1rem;
+  padding: var(--link-padding);
   text-decoration: none;
   color: inherit;
 }

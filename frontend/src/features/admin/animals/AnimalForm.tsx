@@ -7,6 +7,7 @@ import ImageManager from "@/components/images/ImageManager";
 import type { EditableImage } from "@/types/images";
 import { persistImages, discardImages } from "@/services/imagePersistence";
 
+
 interface AnimalFormProps {
   animal?: Animal;
   onSubmit: (input: AnimalInput) => Promise<void>;
@@ -120,117 +121,117 @@ export default function AnimalForm({ animal, onSubmit, onCancel }: AnimalFormPro
     <form onSubmit={handleSubmit}>
       <h2>{animal ? "Editar animal" : "Cadastrar animal"}</h2>
 
-      <label>
-        Nome
-        <input required value={form.name} onChange={(e) => updateField("name", e.target.value)} />
-      </label>
-
-      <label>
-        Espécie
-        <select value={form.species} onChange={(e) => updateField("species", e.target.value as AnimalInput["species"])}>
-          <option value="DOG">Cachorro</option>
-          <option value="CAT">Gato</option>
-          <option value="OTHER">Outro</option>
-        </select>
-      </label>
-
-      <label>
-        Raça
-        <input value={form.breed ?? ""} onChange={(e) => updateField("breed", e.target.value || null)} />
-      </label>
-
-      <label>
-        Sexo
-        <select value={form.sex} onChange={(e) => updateField("sex", e.target.value as AnimalInput["sex"])}>
-          <option value="MALE">Macho</option>
-          <option value="FEMALE">Fêmea</option>
-        </select>
-      </label>
-
-      <label>
-        Idade em meses
-        <input
-          type="number"
-          required
-          min={0}
-          step={1}
-          value={form.age_months}
-          onChange={(e) => updateField("age_months", e.target.valueAsNumber)}
-        />
-      </label>
-
-      <label>
-        Porte
-        <select value={form.size} onChange={(e) => updateField("size", e.target.value as AnimalInput["size"])}>
-          <option value="SMALL">Pequeno</option>
-          <option value="MEDIUM">Médio</option>
-          <option value="LARGE">Grande</option>
-        </select>
-      </label>
-
-      <label>
-        Descrição
-        <textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} />
-      </label>
-
-      <label>
-        Castrado
-        <select
-          value={String(form.neutered)}
-          onChange={(e) => updateField("neutered", e.target.value === "null" ? null : e.target.value === "true")}
-        >
-          <option value="null">Não informado</option>
-          <option value="true">Sim</option>
-          <option value="false">Não</option>
-        </select>
-      </label>
-
-      <label>
-        Vacinado
-        <select
-          value={String(form.vaccinated)}
-          onChange={(e) => updateField("vaccinated", e.target.value === "null" ? null : e.target.value === "true")}
-        >
-          <option value="null">Não informado</option>
-          <option value="true">Sim</option>
-          <option value="false">Não</option>
-        </select>
-      </label>
-
-      <label>
-        Necessidades especiais
-        <textarea
-          value={form.special_needs ?? ""}
-          onChange={(e) => updateField("special_needs", e.target.value || null)}
-        />
-      </label>
-
-      <label>
-        Status
-        <select value={form.status} onChange={(e) => updateField("status", e.target.value as AnimalInput["status"])}>
-          <option value="AVAILABLE">Disponível</option>
-          <option value="PENDING">Em processo de adoção</option>
-          <option value="ADOPTED">Adotado</option>
-        </select>
-      </label>
-
-      {error && <p role="alert">{error}</p>}
-
       <fieldset disabled={saving}>
+        <label>
+          Nome
+          <input required value={form.name} onChange={(e) => updateField("name", e.target.value)} />
+        </label>
+
+        <label>
+          Espécie
+          <select value={form.species} onChange={(e) => updateField("species", e.target.value as AnimalInput["species"])}>
+            <option value="DOG">Cachorro</option>
+            <option value="CAT">Gato</option>
+            <option value="OTHER">Outro</option>
+          </select>
+        </label>
+
+        <label>
+          Raça
+          <input value={form.breed ?? ""} onChange={(e) => updateField("breed", e.target.value || null)} />
+        </label>
+
+        <label>
+          Sexo
+          <select value={form.sex} onChange={(e) => updateField("sex", e.target.value as AnimalInput["sex"])}>
+            <option value="MALE">Macho</option>
+            <option value="FEMALE">Fêmea</option>
+          </select>
+        </label>
+
+        <label>
+          Idade em meses
+          <input
+            type="number"
+            required
+            min={0}
+            step={1}
+            value={form.age_months}
+            onChange={(e) => updateField("age_months", e.target.valueAsNumber)}
+          />
+        </label>
+
+        <label>
+          Porte
+          <select value={form.size} onChange={(e) => updateField("size", e.target.value as AnimalInput["size"])}>
+            <option value="SMALL">Pequeno</option>
+            <option value="MEDIUM">Médio</option>
+            <option value="LARGE">Grande</option>
+          </select>
+        </label>
+
+        <label>
+          Descrição
+          <textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} />
+        </label>
+
+        <label>
+          Castrado
+          <select
+            value={String(form.neutered)}
+            onChange={(e) => updateField("neutered", e.target.value === "null" ? null : e.target.value === "true")}
+          >
+            <option value="null">Não informado</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </label>
+
+        <label>
+          Vacinado
+          <select
+            value={String(form.vaccinated)}
+            onChange={(e) => updateField("vaccinated", e.target.value === "null" ? null : e.target.value === "true")}
+          >
+            <option value="null">Não informado</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </label>
+
+        <label>
+          Necessidades especiais
+          <textarea
+            value={form.special_needs ?? ""}
+            onChange={(e) => updateField("special_needs", e.target.value || null)}
+          />
+        </label>
+
+        <label>
+          Status
+          <select value={form.status} onChange={(e) => updateField("status", e.target.value as AnimalInput["status"])}>
+            <option value="AVAILABLE">Disponível</option>
+            <option value="PENDING">Em processo de adoção</option>
+            <option value="ADOPTED">Adotado</option>
+          </select>
+        </label>
+
+        {error && <p role="alert">{error}</p>}
+
         <ImageManager
           images={images}
           onChange={setImages}
           disabled={saving}
         />
+
+        <button type="button" onClick={onCancel} disabled={saving}>
+          Cancelar
+        </button>
+
+        <button type="submit" disabled={saving}>
+          {saving ? "Salvando..." : "Salvar"}
+        </button>
       </fieldset>
-
-      <button type="button" onClick={onCancel} disabled={saving}>
-        Cancelar
-      </button>
-
-      <button type="submit" disabled={saving}>
-        {saving ? "Salvando..." : "Salvar"}
-      </button>
     </form>
   );
 }

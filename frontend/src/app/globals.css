@@ -1,11 +1,19 @@
-* {
+/* Reset */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
+
+/* Document */
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
+
+/* Form controls */
 
 button,
 input,

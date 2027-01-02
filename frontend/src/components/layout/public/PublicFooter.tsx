@@ -1,6 +1,9 @@
 import Link from "next/link";
+
 import { institution } from "@/config/institution";
+
 import styles from "./PublicFooter.module.scss";
+
 
 export default function PublicFooter() {
   const year = new Date().getFullYear();

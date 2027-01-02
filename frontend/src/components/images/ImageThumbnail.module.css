@@ -1,0 +1,50 @@
+/* Settings */
+
+.thumbnail {
+  --thumbnail-width: 7.5rem;
+  --remove-offset: 0.25rem;
+  --dragging-opacity: 0.8;
+}
+
+/* Thumbnail */
+
+.thumbnail {
+  position: relative;
+  width: var(--thumbnail-width);
+  z-index: 0;
+  opacity: 1;
+}
+
+.thumbnail[data-dragging="true"] {
+  z-index: 1;
+  opacity: var(--dragging-opacity);
+}
+
+/* Image */
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.thumbnail[data-dragging="true"] .image {
+  cursor: grabbing;
+}
+
+.thumbnail .image:disabled {
+  cursor: default;
+}
+
+/* Remove button */
+
+.removeButton {
+  position: absolute;
+  top: var(--remove-offset);
+  right: var(--remove-offset);
+}

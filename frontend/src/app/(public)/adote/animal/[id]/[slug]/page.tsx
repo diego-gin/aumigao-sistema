@@ -2,9 +2,14 @@
 
 import { useEffect } from "react";
 import { useParams, useRouter, notFound } from "next/navigation";
+
 import { useAnimal } from "@/hooks/useAnimal";
-import AnimalDetails from "@/features/public/adoption/AnimalDetails";
 import { getAnimalUrl } from "@/features/public/adoption/urls";
+
+import AnimalDetails from "@/features/public/adoption/AnimalDetails";
+
+import styles from "./page.module.css";
+
 
 interface AnimalPageProps {
   id: number;
@@ -49,5 +54,9 @@ export default function AnimalDetailsPage() {
     notFound();
   }
 
-  return <AnimalPage key={id} id={id} slug={params.slug} />;
+  return (
+    <div className={styles.page}>
+      <AnimalPage key={id} id={id} slug={params.slug} />
+    </div>
+  );
 }

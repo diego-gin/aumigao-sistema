@@ -1,13 +1,18 @@
 "use client";
 
-import Link from "next/link";
-import { getAnimalUrl } from "./urls";
 import { useMemo } from "react";
+import Link from "next/link";
+
 import { useImageUrl } from "@/hooks/useImageUrl";
 import { getCoverImage } from "@/utils/images";
-import { formatAge } from "./format";
 import type { Animal } from "@/types/animal";
 import type { EditableImage } from "@/types/images";
+
+import { getAnimalUrl } from "./urls";
+import { formatAge } from "./format";
+
+import styles from "./AnimalCard.module.css";
+
 
 interface AnimalCardProps {
   animal: Animal;
@@ -31,14 +36,11 @@ export default function AnimalCard({ animal }: AnimalCardProps) {
     <article>
       <Link href={getAnimalUrl(animal)}>
         <div
+          className={styles.image}
           role="img"
           aria-label={`Fotografia de ${animal.name}`}
           style={{
-            width: "100%",
-            aspectRatio: "4 / 3",
             backgroundImage: `url("${error || !url ? getCoverImage([]) : url}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
           }}
         />
 

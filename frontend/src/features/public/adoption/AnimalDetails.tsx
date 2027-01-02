@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
+
+import { speciesLabels, sexLabels } from "@/utils/labels";
+import type { Animal } from "@/types/animal";
+
+import { formatAge } from "./format";
 import AnimalCharacteristics from "./AnimalCharacteristics";
 import AnimalGallery from "./AnimalGallery";
-import { speciesLabels, sexLabels } from "@/utils/labels";
-import { formatAge } from "./format";
-import type { Animal } from "@/types/animal";
+
+import styles from "./AnimalDetails.module.css";
+
 
 interface AnimalDetailsProps {
   animal: Animal;
@@ -48,6 +53,7 @@ export default function AnimalDetails({ animal }: AnimalDetailsProps) {
 
       <section>
         <h2>{animal.name}</h2>
+        <p className={styles.description}>{animal.description}</p>
         <p style={{ whiteSpace: "pre-wrap" }}>{animal.description}</p>
       </section>
 

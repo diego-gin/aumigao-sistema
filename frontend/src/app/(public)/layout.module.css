@@ -1,7 +1,13 @@
+/* Settings */
+
 .layout {
   --content-max-width: 80rem;
   --content-gutter: clamp(1rem, 3vw, 2rem);
+}
 
+/* Layout */
+
+.layout {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -10,9 +16,4 @@
 .main {
   flex: 1;
   min-width: 0;
-}
-
-.container {
-  width: min(calc(100% - var(--content-gutter) * 2), var(--content-max-width));
-  margin-inline: auto;
 }

@@ -13,8 +13,8 @@ import MobileMenu from "./MobileMenu";
 
 import styles from "./PublicHeader.module.scss";
 
-type MobilePanel = "menu" | "search" | null;
 
+type MobilePanel = "menu" | "search" | null;
 
 const SCROLL_TOLERANCE = 5;
 
@@ -167,22 +167,22 @@ export default function PublicHeader() {
         mobileControls={mobileControls}
       />
 
-      {FEATURES.searchEnabled && (
+      <div
+        className={styles.mobilePanels}
+        data-open={panel !== null}
+      >
         <div
-          className={styles.mobilePanels}
-          data-open={panel !== null}
-        >
-          <div
-            className={styles.overlay}
-            onClick={closePanel}
-            aria-hidden="true"
-          />
+          className={styles.overlay}
+          onClick={closePanel}
+          aria-hidden="true"
+        />
 
-          <MobileMenu
-            open={panel === "menu"}
-            onClose={closePanel}
-          />
+        <MobileMenu
+          open={panel === "menu"}
+          onClose={closePanel}
+        />
 
+        {FEATURES.searchEnabled && (
           <div
             id="mobile-search"
             className={styles.searchPanel}
@@ -191,8 +191,8 @@ export default function PublicHeader() {
           >
             <SearchBar key={pathname} />
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </>
   );
 }

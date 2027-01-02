@@ -4,6 +4,7 @@ import type {
   AnimalStatus,
 } from "@/types/animal";
 
+
 interface AnimalTableProps {
   animals: Animal[];
   onEdit: (animal: Animal) => void;

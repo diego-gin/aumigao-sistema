@@ -1,0 +1,15 @@
+/* Settings */
+
+.page {
+  --page-max-width: var(--content-max-width);
+  --page-padding: clamp(2rem, 4vw, 4rem);
+}
+
+/* Layout */
+
+.page {
+  width: min(calc(100% - var(--content-gutter) * 2), var(--page-max-width));
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: var(--page-padding);
+}

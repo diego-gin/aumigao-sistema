@@ -3,17 +3,19 @@
 import { useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 
+
 interface ImageUploadProps {
   onSelect: (files: File[]) => void;
+  disabled?: boolean;
 }
 
-export default function ImageUpload({ onSelect }: ImageUploadProps) {
+export default function ImageUpload({ onSelect, disabled = false }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
 
   function handleFiles(files: File[]) {
-    if (!files.length) return;
+    if (disabled || !files.length) return;
 
     setError("");
 
@@ -37,6 +39,9 @@ export default function ImageUpload({ onSelect }: ImageUploadProps) {
 
   function handleDragOver(event: DragEvent<HTMLButtonElement>) {
     event.preventDefault();
+
+    if (disabled) return;
+
     setDragging(true);
   }
 
@@ -62,18 +67,20 @@ export default function ImageUpload({ onSelect }: ImageUploadProps) {
         accept="image/*"
         multiple
         hidden
+        disabled={disabled}
         onChange={handleChange}
       />
 
       <button
         type="button"
-        data-dragging={dragging}
+        disabled={disabled}
+        data-dragging={dragging && !disabled}
         onClick={() => inputRef.current?.click()}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        {dragging ? "Solte as fotografias aqui" : "Clique ou arraste fotografias"}
+        {dragging && !disabled ? "Solte as imagens aqui" : "Clique ou arraste imagens"}
       </button>
 
       {error && <p role="alert">{error}</p>}

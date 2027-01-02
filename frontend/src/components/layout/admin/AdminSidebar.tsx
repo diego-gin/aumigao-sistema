@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+
 export default function AdminSidebar() {
   return (
     <aside>
@@ -8,6 +9,7 @@ export default function AdminSidebar() {
       <nav aria-label="Navegação administrativa">
         <Link href="/admin">Dashboard</Link>
         <Link href="/admin/animais">Animais</Link>
+        <Link href="/admin/banners">Banners</Link>
       </nav>
     </aside>
   );

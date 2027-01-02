@@ -1,0 +1,41 @@
+/* Settings */
+
+.dialog {
+  --dialog-max-width: 90vw;
+  --dialog-max-height: 90dvh;
+  --image-max-height: 85dvh;
+  --close-offset: 0.5rem;
+}
+
+/* Dialog */
+
+.dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: var(--dialog-max-width);
+  max-height: var(--dialog-max-height);
+}
+
+/* Content */
+
+.content {
+  position: relative;
+}
+
+/* Image */
+
+.image {
+  display: block;
+  max-width: var(--dialog-max-width);
+  max-height: var(--image-max-height);
+  object-fit: contain;
+}
+
+/* Close button */
+
+.closeButton {
+  position: absolute;
+  top: var(--close-offset);
+  right: var(--close-offset);
+}

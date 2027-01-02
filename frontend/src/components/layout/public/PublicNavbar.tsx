@@ -1,6 +1,9 @@
 import Link from "next/link";
+
 import { navigationLinks } from "./navigation";
+
 import styles from "./PublicNavbar.module.css";
+
 
 export default function PublicNavbar() {
   return (

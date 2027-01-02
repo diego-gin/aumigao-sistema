@@ -1,12 +1,29 @@
-.catalog {
-  --card-gap: 24px;
-  --page-gap: 24px;
+/* Settings */
 
+.catalog {
+  --catalog-gap: 1.5rem;
+  --card-min-width: 13.75rem;
+  --card-max-width: 18.75rem;
+  --card-min-gap: 1rem;
+  --card-max-gap: 1.5rem;
+  --card-gap: clamp(var(--card-min-gap), 2cqw, var(--card-max-gap));
+  --max-columns: 4;
+  --page-gap: 1.5rem;
+  --pagination-gap: 1rem;
+  --pagination-button-size: 2em;
+}
+
+/* Catalog */
+
+.catalog {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--catalog-gap);
   min-width: 0;
 }
+
+/* Carousel */
 
 .viewport {
   overflow: hidden;
@@ -23,29 +40,44 @@
   display: grid;
   flex: 0 0 100%;
   min-width: 0;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        100%,
+        max(var(--card-min-width), calc((100% - (var(--max-columns) - 1) * var(--card-gap)) / var(--max-columns)))
+      ),
+      1fr
+    )
+  );
   gap: var(--card-gap);
   align-content: start;
+  justify-items: center;
 }
+
+.page > * {
+  width: 100%;
+  max-width: var(--card-max-width);
+}
+
+/* Pagination */
 
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: var(--pagination-gap);
 }
 
 .pagination button {
   display: grid;
   place-items: center;
-
-  width: 40px;
-  height: 40px;
-
+  width: var(--pagination-button-size);
+  height: var(--pagination-button-size);
   border: 1px solid #ccc;
   border-radius: 50%;
   background: transparent;
-
-  font-size: 20px;
+  font-size: 1.25rem;
   cursor: pointer;
 }
 

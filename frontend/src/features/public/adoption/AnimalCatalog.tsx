@@ -2,22 +2,29 @@
 
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+
 import { useAnimals } from "@/hooks/useAnimals";
 import type { Animal } from "@/types/animal";
+
 import AnimalCard from "./AnimalCard";
+
 import styles from "./AnimalCatalog.module.css";
+
 
 const CATALOG_SETTINGS = {
   rows: 2,
-  desktopBreakpoint: 1024,
-  tabletBreakpoint: 640,
 };
 
-function getColumnCount(width: number): number {
-  if (width >= CATALOG_SETTINGS.desktopBreakpoint) return 4;
-  if (width >= CATALOG_SETTINGS.tabletBreakpoint) return 3;
+function getColumnCount(viewport: HTMLElement): number {
+  const page = viewport.querySelector(`.${styles.page}`);
 
-  return 2;
+  if (!page) return 1;
+
+  const columns = getComputedStyle(page).gridTemplateColumns;
+
+  if (columns === "none") return 1;
+
+  return columns.trim().split(/\s+/).length;
 }
 
 function paginateAnimals(animals: Animal[], pageSize: number): Animal[][] {
@@ -43,7 +50,7 @@ function CatalogCarousel({ animals }: CatalogCarouselProps) {
     duration: 30,
   });
 
-  const [columns, setColumns] = useState(4);
+  const [columns, setColumns] = useState(1);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const pageSize = columns * CATALOG_SETTINGS.rows;
@@ -54,11 +61,14 @@ function CatalogCarousel({ animals }: CatalogCarouselProps) {
 
     const viewport = emblaApi.rootNode();
 
-    const observer = new ResizeObserver(() => {
-      setColumns(getColumnCount(viewport.clientWidth));
-    });
+    function updateColumns() {
+      setColumns(getColumnCount(viewport));
+    }
+
+    const observer = new ResizeObserver(updateColumns);
 
     observer.observe(viewport);
+    updateColumns();
 
     function synchronize() {
       if (!emblaApi) return;
@@ -89,11 +99,7 @@ function CatalogCarousel({ animals }: CatalogCarouselProps) {
       <div ref={emblaRef} className={styles.viewport}>
         <div className={styles.track}>
           {pages.map((page, index) => (
-            <div
-              key={index}
-              className={styles.page}
-              style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-            >
+            <div key={index} className={styles.page}>
               {page.map((animal) => (
                 <AnimalCard key={animal.id} animal={animal} />
               ))}

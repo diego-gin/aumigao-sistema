@@ -1,19 +1,23 @@
 @use "../../config/breakpoints" as bp;
 
+/* Settings */
+
 .home {
-  /* Layout settings */
   --home-max-width: var(--content-max-width);
   --section-gap: clamp(2rem, 4vw, 4rem);
   --card-gap: 1rem;
   --card-padding: 1.5rem;
   --text-max-width: 65ch;
 
-  /* Card settings */
-  --action-columns: 3;
+  --action-columns: 1;
   --action-card-min-height: 10rem;
-  --about-columns: 2;
+  --about-columns: 1;
   --about-card-min-height: 16rem;
+}
 
+/* Layout */
+
+.home {
   container-type: inline-size;
   container-name: home;
 
@@ -40,7 +44,7 @@
   background-color: #eee;
 }
 
-/* Institutional introduction */
+/* Text sections */
 
 .intro,
 .contact,
@@ -101,14 +105,14 @@
   margin-bottom: 0;
 }
 
-/* Responsive card layouts */
+/* Container queries */
 
-@container home (width < #{bp.$home}) {
+@container home (width >= #{bp.$home}) {
   .actions {
-    --action-columns: 1;
+    --action-columns: 3;
   }
 
   .about {
-    --about-columns: 1;
+    --about-columns: 2;
   }
 }

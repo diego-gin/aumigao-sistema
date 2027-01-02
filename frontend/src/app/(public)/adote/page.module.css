@@ -1,0 +1,41 @@
+/* Settings */
+
+.page {
+  --page-max-width: var(--content-max-width);
+  --section-gap: clamp(2rem, 4vw, 4rem);
+  --text-max-width: 65ch;
+}
+
+/* Layout */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: min(calc(100% - var(--content-gutter) * 2), var(--page-max-width));
+  margin-inline: auto;
+  padding-block: var(--section-gap);
+}
+
+/* Introduction */
+
+.intro {
+  text-align: center;
+}
+
+.intro p {
+  max-width: var(--text-max-width);
+  margin-inline: auto;
+}
+
+/* Catalog */
+
+.catalog {
+  min-width: 0;
+}
+
+/* Adoption process */
+
+.process p {
+  max-width: var(--text-max-width);
+}

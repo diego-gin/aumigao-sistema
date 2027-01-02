@@ -1,0 +1,13 @@
+/* Settings */
+
+.manager {
+  --images-gap: 0.75rem;
+}
+
+/* Image list */
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--images-gap);
+}

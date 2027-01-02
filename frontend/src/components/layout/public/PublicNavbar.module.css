@@ -1,15 +1,25 @@
+/* Settings */
+
 .navbar {
-  max-width: 60rem;
+  --navbar-max-width: 60rem;
+  --navbar-gap: 1rem;
+}
+
+/* Navbar */
+
+.navbar {
+  max-width: var(--navbar-max-width);
   margin-inline: auto;
 }
+
+/* Links */
 
 .links {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-
+  gap: var(--navbar-gap);
   margin: 0;
   padding: 0;
   list-style: none;

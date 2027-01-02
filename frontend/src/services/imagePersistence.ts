@@ -1,8 +1,10 @@
-import { uploadImage, deleteImage } from "./imageService";
-import { normalizeImage } from "../utils/imageProcessing";
-import type { EditableImage } from "../types/images";
+import { normalizeImage, ANIMAL_IMAGE_SETTINGS } from "@/utils/imageProcessing";
+import type { ImageSettings } from "@/utils/imageProcessing";
+import type { EditableImage } from "@/types/images";
 
-export async function persistImages(images: EditableImage[]) {
+import { uploadImage, deleteImage } from "./imageService";
+
+export async function persistImages(images: EditableImage[], settings: ImageSettings = ANIMAL_IMAGE_SETTINGS) {
   const references: string[] = [];
   const uploaded: string[] = [];
 
@@ -13,7 +15,7 @@ export async function persistImages(images: EditableImage[]) {
         continue;
       }
 
-      const normalized = await normalizeImage(image.file);
+      const normalized = await normalizeImage(image.file, settings);
       const reference = await uploadImage(normalized);
 
       uploaded.push(reference);

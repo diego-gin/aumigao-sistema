@@ -1,8 +1,10 @@
 import AnimalCatalog from "@/features/public/adoption/AnimalCatalog";
 
+import styles from "./page.module.css";
+
 export default function AdoptionPage() {
   return (
-    <>
+    <div className={styles.page}>
       <section>
         <h1>Um novo começo, uma amizade para a vida.</h1>
 
@@ -46,6 +48,6 @@ export default function AdoptionPage() {
           </li>
         </ol>
       </section>
-    </>
+    </div>
   );
 }

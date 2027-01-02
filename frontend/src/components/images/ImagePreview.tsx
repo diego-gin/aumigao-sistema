@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useImageUrl } from "../../hooks/useImageUrl";
-import type { EditableImage } from "../../types/images";
+
+import { useImageUrl } from "@/hooks/useImageUrl";
+import type { EditableImage } from "@/types/images";
+
+import styles from "./ImagePreview.module.css";
+
 
 interface ImagePreviewProps {
   image: EditableImage;
@@ -26,6 +30,7 @@ export default function ImagePreview({ image, onClose }: ImagePreviewProps) {
   return (
     <dialog
       ref={dialogRef}
+      className={styles.dialog}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -35,15 +40,8 @@ export default function ImagePreview({ image, onClose }: ImagePreviewProps) {
           onClose();
         }
       }}
-      style={{
-        padding: 0,
-        border: "none",
-        background: "transparent",
-        maxWidth: "90vw",
-        maxHeight: "90dvh",
-      }}
     >
-      <div style={{ position: "relative" }}>
+      <div className={styles.content}>
         {error ? (
           <p>Imagem indisponível.</p>
         ) : url ? (
@@ -51,12 +49,7 @@ export default function ImagePreview({ image, onClose }: ImagePreviewProps) {
           <img
             src={url}
             alt="Fotografia ampliada"
-            style={{
-              display: "block",
-              maxWidth: "90vw",
-              maxHeight: "85dvh",
-              objectFit: "contain",
-            }}
+            className={styles.image}
           />
         ) : (
           <p>Carregando...</p>
@@ -64,13 +57,9 @@ export default function ImagePreview({ image, onClose }: ImagePreviewProps) {
 
         <button
           type="button"
+          className={styles.closeButton}
           onClick={onClose}
           aria-label="Fechar visualização"
-          style={{
-            position: "absolute",
-            top: 8,
-            right: 8,
-          }}
         >
           ×
         </button>

@@ -1,6 +1,9 @@
 import Link from "next/link";
+
 import { FEATURES } from "@/config/features";
+
 import HeroCarousel, { type HeroBanner } from "@/features/public/hero/HeroCarousel";
+
 import styles from "./page.module.scss";
 
 

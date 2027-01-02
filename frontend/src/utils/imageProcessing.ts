@@ -1,4 +1,4 @@
-interface ImageSettings {
+export interface ImageSettings {
   maxWidth: number;
   maxHeight?: number;
   minRatio?: number;

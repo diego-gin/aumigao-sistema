@@ -1,6 +1,7 @@
 import AdminSidebar from "@/components/layout/admin/AdminSidebar";
 import AdminHeader from "@/components/layout/admin/AdminHeader";
-import styles from "@/components/layout/admin/AdminLayout.module.css";
+import styles from "./layout.module.css";
+
 
 export default function AdminLayout({
   children,

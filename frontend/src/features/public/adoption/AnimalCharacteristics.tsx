@@ -1,6 +1,7 @@
 import type { Animal } from "@/types/animal";
 import { sizeLabels } from "@/utils/labels";
 
+
 interface AnimalCharacteristicsProps {
   animal: Animal;
 }

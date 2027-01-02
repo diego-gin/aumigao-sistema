@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
+
+import HeroCTA, { type HeroCTAData } from "./HeroCTA";
+
 import styles from "./HeroCarousel.module.css";
 import responsive from "./HeroResponsive.module.scss";
-import HeroCTA, { type HeroCTAData } from "./HeroCTA";
+
 
 const CAROUSEL_SETTINGS = {
   autoplayDelay: 6000,

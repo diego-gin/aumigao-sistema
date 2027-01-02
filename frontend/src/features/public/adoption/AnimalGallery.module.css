@@ -1,12 +1,27 @@
-.gallery {
-  --gallery-height: clamp(240px, 42vw, 560px);
-  --gallery-gap: 8px;
+/* Settings */
 
+.gallery {
+  --gallery-height: clamp(15rem, 42vw, 35rem);
+  --gallery-gap: 1rem;
+  --slide-gap: 0.5rem;
+  --image-radius: 0.5rem;
+  --arrow-size: 2em;
+  --arrow-offset: 1rem;
+  --indicators-gap: 0.25rem;
+  --indicator-size: 1.5rem;
+  --dot-size: 0.5rem;
+}
+
+/* Gallery */
+
+.gallery {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gallery-gap);
   min-width: 0;
 }
+
+/* Carousel */
 
 .viewer {
   position: relative;
@@ -27,7 +42,7 @@
 .track {
   display: flex;
   align-items: center;
-  gap: var(--gallery-gap);
+  gap: var(--slide-gap);
   touch-action: pan-y pinch-zoom;
 }
 
@@ -42,38 +57,36 @@
   width: auto;
   height: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
   user-select: none;
 }
+
+/* Navigation arrows */
 
 .previous,
 .next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-
   display: grid;
   place-items: center;
-
-  width: 44px;
-  height: 44px;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
   padding: 0;
-
   border: 0;
   border-radius: 50%;
   background: white;
   color: #333;
-
-  font-size: 22px;
+  font-size: 1.375rem;
   cursor: pointer;
 }
 
 .previous {
-  left: 16px;
+  left: var(--arrow-offset);
 }
 
 .next {
-  right: 16px;
+  right: var(--arrow-offset);
 }
 
 .previous:disabled,
@@ -81,22 +94,22 @@
   visibility: hidden;
 }
 
+/* Indicators */
+
 .indicators {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--indicators-gap);
 }
 
 .indicator {
   display: grid;
   place-items: center;
-
-  width: 24px;
-  height: 24px;
+  width: var(--indicator-size);
+  height: var(--indicator-size);
   padding: 0;
-
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -104,8 +117,8 @@
 
 .indicator::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: var(--dot-size);
+  height: var(--dot-size);
   border-radius: 50%;
   background: #ccc;
 }

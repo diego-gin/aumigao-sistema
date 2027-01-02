@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+
 export const metadata: Metadata = {
   title: "Instituto Aumigão",
   description: "Plataforma de adoção de animais do Instituto Aumigão.",
